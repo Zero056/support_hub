@@ -1,0 +1,68 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/support_hub/css/agent.css">
+{% endblock %}
+
+{% block content %}
+<div class="sa-app sa-app--single" dir="{{ 'rtl' if is_rtl else 'ltr' }}" data-lang="{{ lang }}">
+	<main class="sa-main sa-settings" tabindex="-1">
+		<div class="sa-settings-head">
+			<div>
+				<p class="sa-eyebrow">{{ _("Support Hub") }}</p>
+				<h1>{{ _("Support Settings") }}</h1>
+				<p class="sa-muted">{{ _("Controls the agent workspace and the customer support entry points.") }}</p>
+			</div>
+			<a class="sa-btn" href="/support-agent">{{ _("Back to workspace") }}</a>
+		</div>
+
+		<div class="sa-alert" id="sa-settings-alert" role="alert" hidden></div>
+
+		<form id="sa-settings-form" class="sa-form">
+			<section class="sa-form-section">
+				<h2>{{ _("Support availability") }}</h2>
+				<label class="sa-switch">
+					<input type="checkbox" id="enable_support" name="enable_support">
+					<span>{{ _("Enable support") }}</span>
+				</label>
+				<p class="sa-hint">{{ _("When disabled, the workspace is closed and the portal cannot open new support conversations.") }}</p>
+			</section>
+
+			<section class="sa-form-section">
+				<h2>{{ _("Ticket rules") }}</h2>
+				<div class="sa-grid-2">
+					<label class="sa-field">
+						<span>{{ _("Reopen window (days)") }}</span>
+						<input type="number" id="reopen_window_days" name="reopen_window_days" min="0" max="365">
+					</label>
+					<label class="sa-field">
+						<span>{{ _("Default max active tickets per agent") }}</span>
+						<input type="number" id="default_agent_capacity" name="default_agent_capacity" min="1" max="500">
+					</label>
+					<label class="sa-field">
+						<span>{{ _("Max message length") }}</span>
+						<input type="number" id="max_message_length" name="max_message_length" min="1" max="50000">
+					</label>
+					<label class="sa-switch sa-switch--inline">
+						<input type="checkbox" id="allow_customer_reopen" name="allow_customer_reopen">
+						<span>{{ _("Allow customers to reopen resolved tickets") }}</span>
+					</label>
+				</div>
+			</section>
+
+			<div class="sa-form-actions">
+				<button type="submit" class="sa-btn sa-btn--primary" id="sa-save">{{ _("Save settings") }}</button>
+				<span class="sa-hint" id="sa-save-state" aria-live="polite"></span>
+			</div>
+		</form>
+	</main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/support_hub/js/agent-settings.js"></script>
+{% endblock %}
