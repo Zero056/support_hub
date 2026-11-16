@@ -20,6 +20,7 @@ after_install = "support_hub.support_hub.install.after_install"
 
 permission_query_conditions = {
     "Support Ticket": "support_hub.support_hub.permissions.ticket_query_conditions",
+    "Support Call": "support_hub.support_hub.permissions.call_query_conditions",
     "Support Message": "support_hub.support_hub.permissions.message_query_conditions",
     "Support Hold History": "support_hub.support_hub.permissions.hold_query_conditions",
     "Support Ticket Audit": "support_hub.support_hub.permissions.audit_query_conditions",
@@ -27,7 +28,12 @@ permission_query_conditions = {
 
 has_permission = {
     "Support Ticket": "support_hub.support_hub.permissions.ticket_has_permission",
+    "Support Call": "support_hub.support_hub.permissions.call_has_permission",
     "Support Message": "support_hub.support_hub.permissions.child_has_permission",
     "Support Hold History": "support_hub.support_hub.permissions.child_has_permission",
     "Support Ticket Audit": "support_hub.support_hub.permissions.child_has_permission",
+}
+
+doc_events = {
+    "User": {"on_update": "support_hub.support_hub.doctype.support_team.support_team.on_user_update"},
 }
