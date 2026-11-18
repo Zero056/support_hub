@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "outgoing_section",
+  "call_url",
+  "method",
+  "auth_header",
+  "auth_token",
+  "body_template",
+  "incoming_section",
+  "webhook_secret"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "outgoing_section",
+   "fieldtype": "Section Break",
+   "label": "Making calls (click to call)"
+  },
+  {
+   "fieldname": "call_url",
+   "fieldtype": "Data",
+   "label": "Call URL",
+   "description": "The phone system's HTTPS address that starts a call. {phone}, {extension} and {call_id} are filled in."
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "Method",
+   "options": "POST\nGET",
+   "default": "POST"
+  },
+  {
+   "fieldname": "auth_header",
+   "fieldtype": "Data",
+   "label": "Authorization header name",
+   "default": "Authorization"
+  },
+  {
+   "fieldname": "auth_token",
+   "fieldtype": "Password",
+   "label": "Authorization header value",
+   "description": "For example: Bearer abc123"
+  },
+  {
+   "fieldname": "body_template",
+   "fieldtype": "Code",
+   "label": "JSON body",
+   "options": "JSON",
+   "description": "For example: {\"to\": \"{phone}\", \"from\": \"{extension}\", \"reference\": \"{call_id}\"}"
+  },
+  {
+   "fieldname": "incoming_section",
+   "fieldtype": "Section Break",
+   "label": "Receiving call events"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook secret",
+   "description": "Your phone system sends this in the X-Webhook-Secret header to /api/method/support_hub.support_hub.call_api.webhook. At least 24 characters."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-10 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Call API",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

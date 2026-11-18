@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "autoname": "field:user",
+ "creation": "2026-11-03 15:04:35.607645",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "availability",
+  "max_active_tickets",
+  "skills",
+  "phone_extension"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Agent",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Offline",
+   "fieldname": "availability",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Availability",
+   "options": "Available\nAway\nOffline",
+   "reqd": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "max_active_tickets",
+   "fieldtype": "Int",
+   "label": "Max Active Tickets",
+   "reqd": 1
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Table",
+   "label": "Eligible Categories (empty = all)",
+   "options": "Support Agent Skill"
+  },
+  {
+   "fieldname": "phone_extension",
+   "fieldtype": "Data",
+   "label": "Phone extension"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-10 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Agent Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Support Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

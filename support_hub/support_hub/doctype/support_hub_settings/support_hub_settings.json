@@ -1,0 +1,221 @@
+{
+ "actions": [],
+ "creation": "2026-11-10 10:54:34.155052",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_support",
+  "support_section",
+  "reopen_window_days",
+  "allow_customer_reopen",
+  "default_agent_capacity",
+  "max_message_length",
+  "linkable_doctypes",
+  "sla_section",
+  "sla_urgent_response",
+  "sla_urgent_resolution",
+  "sla_high_response",
+  "sla_high_resolution",
+  "sla_medium_response",
+  "sla_medium_resolution",
+  "sla_low_response",
+  "sla_low_resolution",
+  "notification_section",
+  "notify_on_assignment",
+  "notify_on_customer_reply",
+  "notify_by_email",
+  "receipts_section",
+  "track_customer_seen",
+  "track_support_seen",
+  "brand_section",
+  "brand_name",
+  "brand_color"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "When disabled, the agent workspace is closed. The signed portal API will reject new support conversations once it is implemented.",
+   "fieldname": "enable_support",
+   "fieldtype": "Check",
+   "label": "Enable Support"
+  },
+  {
+   "fieldname": "support_section",
+   "fieldtype": "Section Break",
+   "label": "Ticket Rules"
+  },
+  {
+   "default": "7",
+   "fieldname": "reopen_window_days",
+   "fieldtype": "Int",
+   "label": "Reopen Window (days after resolution)",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_customer_reopen",
+   "fieldtype": "Check",
+   "label": "Allow Customer Reopen"
+  },
+  {
+   "default": "10",
+   "fieldname": "default_agent_capacity",
+   "fieldtype": "Int",
+   "label": "Default Max Active Tickets per Agent",
+   "reqd": 1
+  },
+  {
+   "default": "5000",
+   "fieldname": "max_message_length",
+   "fieldtype": "Int",
+   "label": "Max Message Length",
+   "reqd": 1
+  },
+  {
+   "fieldname": "linkable_doctypes",
+   "fieldtype": "Table",
+   "label": "Linkable ERPNext DocTypes",
+   "options": "Support Linkable DocType"
+  },
+  {
+   "fieldname": "sla_section",
+   "fieldtype": "Section Break",
+   "label": "SLA targets (empty = no deadline)"
+  },
+  {
+   "fieldname": "sla_urgent_response",
+   "fieldtype": "Duration",
+   "label": "Urgent: first response",
+   "default": "3600",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_urgent_resolution",
+   "fieldtype": "Duration",
+   "label": "Urgent: resolution",
+   "default": "14400",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_high_response",
+   "fieldtype": "Duration",
+   "label": "High: first response",
+   "default": "14400",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_high_resolution",
+   "fieldtype": "Duration",
+   "label": "High: resolution",
+   "default": "28800",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_medium_response",
+   "fieldtype": "Duration",
+   "label": "Medium: first response",
+   "default": "28800",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_medium_resolution",
+   "fieldtype": "Duration",
+   "label": "Medium: resolution",
+   "default": "86400",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_low_response",
+   "fieldtype": "Duration",
+   "label": "Low: first response",
+   "default": "86400",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "sla_low_resolution",
+   "fieldtype": "Duration",
+   "label": "Low: resolution",
+   "default": "259200",
+   "hide_seconds": 1
+  },
+  {
+   "fieldname": "notification_section",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "notify_on_assignment",
+   "fieldtype": "Check",
+   "label": "Notify the agent when a ticket is assigned",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_on_customer_reply",
+   "fieldtype": "Check",
+   "label": "Notify the agent when the customer replies",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_by_email",
+   "fieldtype": "Check",
+   "label": "Also send notifications by email",
+   "default": "0"
+  },
+  {
+   "fieldname": "receipts_section",
+   "fieldtype": "Section Break",
+   "label": "Read receipts"
+  },
+  {
+   "fieldname": "track_customer_seen",
+   "fieldtype": "Check",
+   "label": "Show support when the customer has seen a reply",
+   "default": "1"
+  },
+  {
+   "fieldname": "track_support_seen",
+   "fieldtype": "Check",
+   "label": "Show the customer when support has seen a message",
+   "default": "1"
+  },
+  {
+   "fieldname": "brand_section",
+   "fieldtype": "Section Break",
+   "label": "Brand"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand name"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand colour"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-10 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Hub Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Support Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

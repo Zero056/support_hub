@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "autoname": "field:team",
+ "creation": "2026-11-03 15:04:35.548875",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "team",
+  "last_agent",
+  "updated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "team",
+   "fieldtype": "Link",
+   "label": "Team",
+   "options": "Support Team",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "last_agent",
+   "fieldtype": "Link",
+   "label": "Last Assigned Agent",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "updated_on",
+   "fieldtype": "Datetime",
+   "label": "Updated On",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-03 15:04:35.548875",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Assignment Cursor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Support Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

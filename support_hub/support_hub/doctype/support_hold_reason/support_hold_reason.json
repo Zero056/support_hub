@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "autoname": "field:reason_label",
+ "creation": "2026-11-03 15:04:35.498926",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reason_label",
+  "requires_expected_resume",
+  "default_notify_customer",
+  "is_active",
+  "sort_order"
+ ],
+ "fields": [
+  {
+   "fieldname": "reason_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reason",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "requires_expected_resume",
+   "fieldtype": "Check",
+   "label": "Requires Expected Resume Date"
+  },
+  {
+   "fieldname": "default_notify_customer",
+   "fieldtype": "Check",
+   "label": "Notify Customer by Default"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "default": "0",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-03 15:04:35.498926",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Hold Reason",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Support Manager"
+  },
+  {
+   "read": 1,
+   "role": "Support Agent"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

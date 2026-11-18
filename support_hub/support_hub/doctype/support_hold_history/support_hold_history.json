@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-03 15:04:35.444042",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket",
+  "hold_reason",
+  "from_status",
+  "placed_by",
+  "placed_on",
+  "expected_resume_on",
+  "internal_note",
+  "notify_customer",
+  "affects_sla",
+  "is_active",
+  "resumed_by",
+  "resumed_on",
+  "duration_seconds",
+  "resume_to_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Link",
+   "label": "Ticket",
+   "options": "Support Ticket",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "hold_reason",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Hold Reason",
+   "options": "Support Hold Reason",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_status",
+   "fieldtype": "Data",
+   "label": "Status Before Hold",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "placed_by",
+   "fieldtype": "Link",
+   "label": "Placed By",
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "placed_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Placed On",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_resume_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Expected Resume On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "internal_note",
+   "fieldtype": "Small Text",
+   "label": "Internal Explanation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notify_customer",
+   "fieldtype": "Check",
+   "label": "Notify Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "affects_sla",
+   "fieldtype": "Check",
+   "label": "Counts Toward SLA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active Hold",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "resumed_by",
+   "fieldtype": "Link",
+   "label": "Resumed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resumed_on",
+   "fieldtype": "Datetime",
+   "label": "Resumed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duration_seconds",
+   "fieldtype": "Int",
+   "label": "Hold Duration (seconds)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resume_to_status",
+   "fieldtype": "Data",
+   "label": "Resumed To Status",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-03 15:04:35.444042",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Hold History",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Support Manager"
+  },
+  {
+   "read": 1,
+   "role": "Support Agent"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

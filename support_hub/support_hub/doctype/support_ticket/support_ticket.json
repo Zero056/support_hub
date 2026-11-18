@@ -1,0 +1,337 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 15:04:35.334046",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "subject",
+  "description",
+  "status",
+  "priority",
+  "category",
+  "team",
+  "assigned_agent",
+  "raised_by",
+  "customer",
+  "source_channel",
+  "related_doctype",
+  "related_name",
+  "active_hold",
+  "hold_from_status",
+  "reopen_count",
+  "first_response_on",
+  "last_customer_reply_on",
+  "last_agent_reply_on",
+  "resolution_summary",
+  "resolved_on",
+  "closed_on",
+  "tenant",
+  "external_user",
+  "first_response_due",
+  "resolution_due",
+  "sla_paused_on",
+  "customer_name",
+  "source_site",
+  "sender_name",
+  "sender_email",
+  "sender_phone",
+  "opening_seen_by_support_on",
+  "last_agent",
+  "history_from"
+ ],
+ "fields": [
+  {
+   "default": "SUP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SUP-.YYYY.-.#####",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Subject",
+   "length": 200,
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Long Text",
+   "label": "Description",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "New\nOpen\nAssigned\nIn Progress\nPending Customer\nOn Hold\nPending Internal Team\nEscalated\nResolved\nClosed\nReopened",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nUrgent",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Support Category",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Team",
+   "options": "Support Team",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "assigned_agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assigned Agent",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Link",
+   "label": "Raised By",
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Portal",
+   "fieldname": "source_channel",
+   "fieldtype": "Select",
+   "label": "Source Channel",
+   "options": "Portal\nDesk\nEmail\nPhone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "related_doctype",
+   "fieldtype": "Link",
+   "label": "Related DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "related_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Related Document",
+   "options": "related_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_hold",
+   "fieldtype": "Link",
+   "label": "Active Hold",
+   "options": "Support Hold History",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hold_from_status",
+   "fieldtype": "Data",
+   "label": "Status Before Hold",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "reopen_count",
+   "fieldtype": "Int",
+   "label": "Reopen Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_response_on",
+   "fieldtype": "Datetime",
+   "label": "First Response On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_customer_reply_on",
+   "fieldtype": "Datetime",
+   "label": "Last Customer Reply On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_agent_reply_on",
+   "fieldtype": "Datetime",
+   "label": "Last Agent Reply On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_summary",
+   "fieldtype": "Long Text",
+   "label": "Resolution Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Datetime",
+   "label": "Resolved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "label": "Tenant",
+   "options": "Support Tenant",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "external_user",
+   "fieldtype": "Data",
+   "label": "Portal User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_response_due",
+   "fieldtype": "Datetime",
+   "label": "First Response Due",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "resolution_due",
+   "fieldtype": "Datetime",
+   "label": "Resolution Due",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sla_paused_on",
+   "fieldtype": "Datetime",
+   "label": "SLA Paused Since",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source_site",
+   "fieldtype": "Data",
+   "label": "Sent From Site",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_email",
+   "fieldtype": "Data",
+   "label": "Sender Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_phone",
+   "fieldtype": "Data",
+   "label": "Sender Phone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "opening_seen_by_support_on",
+   "fieldtype": "Datetime",
+   "label": "First message seen by support on",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_agent",
+   "fieldtype": "Data",
+   "label": "Last Agent",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "history_from",
+   "fieldtype": "Datetime",
+   "label": "Chat Starts For Agent",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-10 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Support Hub",
+ "name": "Support Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Support Manager"
+  },
+  {
+   "read": 1,
+   "role": "Support Agent"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "subject,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "subject",
+ "track_changes": 1
+}
