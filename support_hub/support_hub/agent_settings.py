@@ -12,9 +12,13 @@ FIELDS = (
 	"allow_customer_reopen",
 	"default_agent_capacity",
 	"max_message_length",
+	"brand_name",
+	"brand_color",
+	"notify_on_assignment", "notify_on_customer_reply", "notify_by_email",
+	"track_customer_seen", "track_support_seen",
 )
 
-CHECK_FIELDS = {"enable_support", "allow_customer_reopen"}
+CHECK_FIELDS = {"enable_support", "allow_customer_reopen", "notify_on_assignment", "notify_on_customer_reply", "notify_by_email", "track_customer_seen", "track_support_seen"}
 INT_FIELDS = {"reopen_window_days", "default_agent_capacity", "max_message_length"}
 
 

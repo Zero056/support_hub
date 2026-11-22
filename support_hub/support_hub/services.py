@@ -1,19 +1,21 @@
 """Ticket operations. Every state change goes through here so that validation, locking and audit stay together."""
 
-import json
+from datetime import timedelta
 
 import frappe
 from frappe import _
 from frappe.utils import cint, get_datetime, now_datetime, strip_html
 
+from support_hub.support_hub import attachments
 from support_hub.support_hub import domain as d
+from support_hub.support_hub import notify
 from support_hub.support_hub import permissions as perm
-from support_hub.support_hub.assignment import assign_next_agent, is_agent_eligible
+from support_hub.support_hub import sla
+from support_hub.support_hub.assignment import assign_next_agent, is_agent_eligible, why_not_eligible
 from support_hub.support_hub.audit import record
 
 PRIORITIES = ("Low", "Medium", "High", "Urgent")
 SUBJECT_MAX = 200
-SERVICE = "support_hub_service"
 
 
 def _require_login():
@@ -23,10 +25,22 @@ def _require_login():
 
 
 def _settings():
-    return frappe.get_cached_doc("Support Settings")
+    return frappe.get_cached_doc("Support Hub Settings")
+
+
+def _handover(ticket):
+    """When a ticket moves to a different agent, earlier messages become private to managers."""
+    if not ticket.assigned_agent or ticket.assigned_agent == ticket.last_agent:
+        return
+    if ticket.last_agent:
+        ticket.history_from = now_datetime()
+    ticket.last_agent = ticket.assigned_agent
 
 
 def _save(doc):
+    if doc.doctype == "Support Ticket":
+        _handover(doc)
+    sla.sync(doc)
     doc.flags.support_hub_service = True
     doc.save(ignore_permissions=True)
     return doc
@@ -67,7 +81,7 @@ def resolve_customer(user):
     return rows[0][0] if rows else None
 
 
-def _insert_message(ticket, message_type, user, content):
+def _insert_message(ticket, message_type, user, content, attachment=None):
     msg = frappe.get_doc({
         "doctype": "Support Message",
         "ticket": ticket.name,
@@ -75,9 +89,16 @@ def _insert_message(ticket, message_type, user, content):
         "author": user,
         "posted_on": now_datetime(),
         "content": content,
+        "attachment": attachment,
     })
     msg.flags.support_hub_service = True
     msg.insert(ignore_permissions=True)
+    if attachment:
+        # A file follows its message's permissions, not the whole ticket's.
+        frappe.db.set_value(
+            "File", attachment, {"attached_to_doctype": "Support Message", "attached_to_name": msg.name},
+            update_modified=False,
+        )
     return msg
 
 
@@ -119,11 +140,13 @@ def _reopen_window_open(ticket):
     if not ticket.resolved_on:
         return False
     days = cint(settings.reopen_window_days)
-    return get_datetime(ticket.resolved_on) >= now_datetime() - frappe.utils.datetime.timedelta(days=days)
+    return get_datetime(ticket.resolved_on) >= now_datetime() - timedelta(days=days)
 
 
 def create_ticket(subject, description, category, priority="Medium", related_doctype=None, related_name=None,
-                  source_channel="Portal"):
+                  source_channel="Portal", customer=None, tenant=None, external_user=None,
+                  customer_name=None, source_site=None, contact=None):
+    """customer, tenant, external_user, customer_name and source_site are set only by portal_api after it has verified the tenant."""
     user = _require_login()
     subject = _clean_text(subject, _("Subject"), SUBJECT_MAX)
     description = _clean_text(description, _("Description"), _settings().max_message_length)
@@ -134,7 +157,7 @@ def create_ticket(subject, description, category, priority="Medium", related_doc
     if not cat or not cat.is_active:
         frappe.throw(_("Please choose a valid category."))
 
-    customer = resolve_customer(user)
+    customer = customer or resolve_customer(user)
     staff = perm.is_staff(user)
     if not customer and not staff:
         frappe.throw(_("Your login is not linked to a customer account. Please contact support."))
@@ -156,7 +179,13 @@ def create_ticket(subject, description, category, priority="Medium", related_doc
         "source_channel": source_channel if staff else "Portal",
         "related_doctype": related_doctype or None,
         "related_name": related_name if related_doctype else None,
+        "tenant": tenant,
+        "external_user": external_user,
+        "customer_name": customer_name,
+        "source_site": source_site,
+        **(contact or {}),
     })
+    sla.start(ticket)
     ticket.flags.support_hub_service = True
     ticket.insert(ignore_permissions=True)
     record(ticket.name, "Created", user, new_value=f"{cat.name} / {priority}")
@@ -167,7 +196,7 @@ def create_ticket(subject, description, category, priority="Medium", related_doc
 def _validate_related_document(doctype, name, customer, user, staff):
     allowed = frappe.get_all(
         "Support Linkable DocType",
-        filters={"parent": "Support Settings", "parenttype": "Support Settings"},
+        filters={"parent": "Support Hub Settings", "parenttype": "Support Hub Settings"},
         pluck="linked_doctype",
     )
     if doctype not in allowed:
@@ -187,13 +216,32 @@ def _route_new_ticket(ticket, user):
         ticket.assigned_agent = agent
         _change_status(ticket, d.ASSIGNED, user, d.SYSTEM, reason="Round Robin assignment")
         record(ticket.name, "Assigned", user, new_value=agent, details={"method": "round_robin", "team": ticket.team})
+        notify.assigned(ticket, agent)
     else:
         _change_status(ticket, d.OPEN, user, d.SYSTEM, reason="No eligible agent; ticket is in the unassigned queue")
         record(ticket.name, "Queued", user, new_value=ticket.team or "No team",
                details={"reason": "no_eligible_agent"})
 
 
-def post_reply(name, body, set_status=None):
+def assign_waiting(team):
+    """Hand queued tickets, oldest first, to whoever is now able to take them."""
+    user = frappe.session.user
+    waiting = frappe.get_all(
+        "Support Ticket", filters={"team": team, "status": d.OPEN, "assigned_agent": ["is", "not set"]},
+        pluck="name", order_by="creation asc", limit=50,
+    )
+    for name in waiting:
+        ticket = frappe.get_doc("Support Ticket", name)
+        agent = assign_next_agent(team, ticket.category)
+        if not agent:
+            continue
+        ticket.assigned_agent = agent
+        _change_status(ticket, d.ASSIGNED, user, d.MANAGER, reason="Assigned from the queue")
+        record(ticket.name, "Assigned", user, new_value=agent, details={"method": "round_robin", "team": team})
+        notify.assigned(ticket, agent)
+
+
+def post_reply(name, body, set_status=None, attachment=None):
     user = _require_login()
     ticket = get_ticket(name, user)
     kind = perm.actor_kind(ticket, user)
@@ -207,7 +255,7 @@ def post_reply(name, body, set_status=None):
             frappe.throw(_("This ticket is closed. Please open a new ticket."))
         if ticket.status == d.RESOLVED and not _reopen_window_open(ticket):
             frappe.throw(_("The reopen window for this ticket has expired. Please open a new ticket."))
-        msg = _insert_message(ticket, "Customer Reply", user, content)
+        msg = _insert_message(ticket, "Customer Reply", user, content, attachment)
         ticket.last_customer_reply_on = now
         if ticket.status == d.PENDING_CUSTOMER:
             _change_status(ticket, d.IN_PROGRESS, user, d.SYSTEM, reason="Customer replied")
@@ -216,19 +264,34 @@ def post_reply(name, body, set_status=None):
         else:
             _save(ticket)
         record(ticket.name, "Public Reply", user, new_value=msg.name, details={"message_type": "Customer Reply"})
+        notify.customer_replied(ticket)
         return msg.name
 
     if kind == d.AGENT and not perm.can_work_ticket(ticket, user):
         frappe.throw(_("Assign the ticket to yourself before replying."), frappe.PermissionError)
-    msg = _insert_message(ticket, "Agent Reply", user, content)
+    msg = _insert_message(ticket, "Agent Reply", user, content, attachment)
     ticket.last_agent_reply_on = now
     if not ticket.first_response_on:
         ticket.first_response_on = now
+    # Whoever answers an unclaimed ticket takes it; otherwise nobody could claim it later.
+    if not ticket.assigned_agent and ticket.status in (d.OPEN, d.REOPENED):
+        ticket.assigned_agent = user
+        record(ticket.name, "Claimed", user, new_value=user, reason="Replied to an unclaimed ticket")
     _save(ticket)
     if set_status:
         _change_status(ticket, set_status, user, kind)
+    elif d.PENDING_CUSTOMER in d.TRANSITIONS.get(ticket.status, ()):
+        # Support has answered. On Hold, Escalated and Pending Internal Team stay as they are.
+        _change_status(ticket, d.PENDING_CUSTOMER, user, kind, reason="Support replied")
     record(ticket.name, "Public Reply", user, new_value=msg.name, details={"message_type": "Agent Reply"})
     return msg.name
+
+
+def add_attachment(name, filename, content):
+    """A file is a public reply: the same permission and status rules apply."""
+    ticket = get_ticket(name)
+    stored = attachments.save(ticket.name, filename, content)
+    return post_reply(ticket.name, _("Attached file: {0}").format(stored.file_name), attachment=stored.name)
 
 
 def add_internal_note(name, body):
@@ -356,6 +419,15 @@ def resume_hold(name, resume_to=None, note=None):
     return hold.name
 
 
+def confirm_resolution(name):
+    """The requester accepts the resolution, which closes the ticket."""
+    user = _require_login()
+    ticket = get_ticket(name, user)
+    if ticket.raised_by != user or ticket.status != d.RESOLVED:
+        frappe.throw(_("Only a resolved request can be confirmed."))
+    return _change_status(ticket, d.CLOSED, user, d.SYSTEM, reason="Confirmed by customer").name
+
+
 def claim_ticket(name):
     user = _require_login()
     ticket = get_ticket(name, user)
@@ -409,9 +481,14 @@ def reassign_ticket(name, agent, reason, override=False):
         frappe.throw(_("{0} is not a member of the ticket's team.").format(agent))
 
     eligible = is_agent_eligible(agent, ticket.category)
-    if not eligible and not override:
-        frappe.throw(_("{0} is not eligible right now (availability, skill or capacity). "
-                       "Use an override with a reason to proceed.").format(agent))
+    if not eligible:
+        works, why = why_not_eligible(agent, ticket.category)
+        if not works:
+            # No override: they could not open the ticket after receiving it.
+            frappe.throw(_("{0} cannot receive tickets: {1}.").format(agent, why))
+        if not override:
+            frappe.throw(_("{0} is not free right now: {1}. Tick 'Assign even if they are away or full' "
+                           "to assign anyway.").format(agent, why))
 
     previous = ticket.assigned_agent
     ticket.assigned_agent = agent
@@ -422,4 +499,6 @@ def reassign_ticket(name, agent, reason, override=False):
     event = "Admin Override" if (override and not eligible) else "Reassigned"
     record(ticket.name, event, user, previous_value=previous, new_value=agent, reason=reason,
            is_override=(override and not eligible), details={"eligible": eligible})
+    if agent != previous:
+        notify.assigned(ticket, agent)
     return ticket.name

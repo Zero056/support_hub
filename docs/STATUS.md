@@ -27,6 +27,15 @@ Not verified:
 - **Permission query SQL** with a real agent team. The smoke test ran only the manager and customer paths through the API; agent query conditions are not exercised.
 - **Browser-level interaction.** The HTML pages and APIs were smoke-tested over HTTP, but the JavaScript click flows (reply, status change, save) were not exercised in a real browser.
 
+## Update 2026-12-10
+
+- Source files missing after the earlier recovery were restored from opencode history.
+- Added: `portal_api.py` (signed portal API), `setup_api.py`, `Support Tenant`, ticket fields `tenant` and `external_user`, and a single workspace at `/support-agent` (tickets, new ticket, setup).
+- System Manager now counts as Support Manager.
+- `zoma.local`: backup `20261210_101542-*`, then `reload_doc` of `support_tenant` and `support_ticket`.
+- Verified: 25 rule tests; a rolled-back end-to-end run of portal and agent flows (22 checks); screens rendered in headless Chrome with a stubbed server.
+- Not verified: a logged-in browser session, two separate servers over HTTPS, concurrent assignment, `test_integration.py`.
+
 ## Phase report
 
 **Phase 0 (environment and architecture): done.** See `ARCHITECTURE.md`. Helpdesk is not installed and was not adopted.
@@ -35,7 +44,7 @@ Not verified:
 
 **Phase 2 (ticket operations): done for the core.** Create, public reply, internal note, Round Robin, claim and release, reassign with reason and override, Hold and Resume with Hold History, audit. Rate limits on create and reply.
 
-**Phase 3 (interfaces): partial.** Agent workspace at `/support-agent`, agent settings at `/support-agent/settings`, and an app-launcher tile. The customer portal app provides `/portal` and `/portal/settings`. The vendor-side signed portal API (`support_hub.support_hub.portal_api`) is still not implemented, so portal chat/list calls fail closed until it exists.
+**Phase 3 (interfaces): partial.** Agent workspace at `/support-agent`, agent settings at `/support-agent/settings`, and an app-launcher tile. The customer portal app provides `/portal` and `/portal/settings`. The signed portal API covers requests; chat, documents, notifications and profile are not implemented.
 
 ## UI (development verification)
 
