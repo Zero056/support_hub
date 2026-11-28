@@ -1,0 +1,209 @@
+{
+ "doctype": "Workspace",
+ "name": "Support Hub",
+ "label": "Support Hub",
+ "title": "Support Hub",
+ "module": "Support Hub",
+ "icon": "support",
+ "public": 1,
+ "is_hidden": 0,
+ "for_user": "",
+ "parent_page": "",
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Support</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Handle tickets\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New ticket\", \"col\": 3}}, {\"id\": \"sreports\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Manager reports\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open tickets\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Unassigned\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Waiting for customer\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Resolved\", \"col\": 3}}, {\"id\": \"scalls\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Callbacks waiting\", \"col\": 3}}, {\"id\": \"showto\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"How to use\", \"col\": 3}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Tickets\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers and settings\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Handle tickets",
+   "type": "URL",
+   "url": "/support-agent",
+   "color": "Blue"
+  },
+  {
+   "label": "New ticket",
+   "type": "URL",
+   "url": "/support-agent#/new",
+   "color": "Green"
+  },
+  {
+   "label": "Manager reports",
+   "type": "URL",
+   "url": "/support-agent#/reports",
+   "color": "Purple"
+  },
+  {
+   "label": "Open tickets",
+   "type": "DocType",
+   "link_to": "Support Ticket",
+   "doc_view": "List",
+   "stats_filter": "{\"status\": [\"not in\", [\"Resolved\", \"Closed\"]]}",
+   "format": "{}",
+   "color": "Orange"
+  },
+  {
+   "label": "Unassigned",
+   "type": "DocType",
+   "link_to": "Support Ticket",
+   "doc_view": "List",
+   "stats_filter": "{\"status\": [\"in\", [\"Open\", \"Reopened\"]]}",
+   "format": "{}",
+   "color": "Red"
+  },
+  {
+   "label": "Waiting for customer",
+   "type": "DocType",
+   "link_to": "Support Ticket",
+   "doc_view": "List",
+   "stats_filter": "{\"status\": \"Pending Customer\"}",
+   "format": "{}",
+   "color": "Yellow"
+  },
+  {
+   "label": "Resolved",
+   "type": "DocType",
+   "link_to": "Support Ticket",
+   "doc_view": "List",
+   "stats_filter": "{\"status\": \"Resolved\"}",
+   "format": "{}",
+   "color": "Green"
+  },
+  {
+   "label": "Callbacks waiting",
+   "type": "DocType",
+   "link_to": "Support Call",
+   "doc_view": "List",
+   "stats_filter": "{\"status\": \"Requested\"}",
+   "format": "{}",
+   "color": "Red"
+  },
+  {
+   "label": "How to use",
+   "type": "URL",
+   "url": "/support-agent/guide",
+   "color": "Grey"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Tickets",
+   "link_count": 3,
+   "link_type": "DocType",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Support Ticket",
+   "link_to": "Support Ticket",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Hold History",
+   "link_to": "Support Hold History",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Calls",
+   "link_to": "Support Call",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "link_count": 4,
+   "link_type": "DocType",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Teams",
+   "link_to": "Support Team",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Agents",
+   "link_to": "Support Agent Profile",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Categories",
+   "link_to": "Support Category",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Hold Reasons",
+   "link_to": "Support Hold Reason",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Customers and settings",
+   "link_count": 3,
+   "link_type": "DocType",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Customer Portals",
+   "link_to": "Support Tenant",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Settings and SLA",
+   "link_to": "Support Hub Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Phone system API",
+   "link_to": "Support Call API",
+   "link_type": "DocType",
+   "hidden": 0,
+   "link_count": 0
+  }
+ ],
+ "roles": [
+  {
+   "role": "Support Agent"
+  },
+  {
+   "role": "Support Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "creation": "2026-12-10 16:00:00.000000",
+ "modified": "2026-12-10 23:55:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "sequence_id": 50
+}
