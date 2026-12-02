@@ -1,0 +1,74 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/support_hub/css/agent.css?v=61">
+{% endblock %}
+
+{% block content %}
+<style>:root { --brand: {{ brand_color }}; }</style>
+<link rel="stylesheet" href="/assets/support_hub/css/zero.css?v=6">
+<div class="sa-app" dir="{{ 'rtl' if is_rtl else 'ltr' }}" data-lang="{{ lang }}">
+	<header class="sa-header">
+		<div class="sa-header-brand">
+			<span class="sa-logo" aria-hidden="true">◈</span>
+			<div>
+				<strong>{{ brand_name }}</strong>
+				<span class="sa-muted">{{ user }}</span>
+			</div>
+		</div>
+		<nav class="sa-header-actions" aria-label="{{ _('Sections') }}">
+			<a class="sa-btn" href="#/tickets" data-tab="tickets">{{ _("Tickets") }}</a>
+			<a class="sa-btn" href="#/new" data-tab="new">{{ _("New ticket") }}</a>
+			<a class="sa-btn" href="/support-agent/guide">{{ _("How to use") }}</a>
+			{% if is_manager %}
+			<a class="sa-btn" href="#/reports" data-tab="reports">{{ _("Reports") }}</a>
+			<a class="sa-btn" href="#/setup" data-tab="setup">{{ _("Setup") }}</a>
+			<a class="sa-btn" href="/support-agent/settings">{{ _("Settings") }}</a>
+			{% endif %}
+			<div class="sa-bell-wrap">
+				<button type="button" class="sa-btn" id="sa-bell" aria-expanded="false" aria-label="{{ _('Notifications') }}">🔔 <span class="sa-badge" id="sa-bell-count" hidden></span></button>
+				<div class="sa-notes-panel" id="sa-notes-panel" hidden>
+					<div class="sa-head">
+						<strong>{{ _("Notifications") }}</strong>
+						<button type="button" class="sa-btn" id="sa-read-all">{{ _("Mark all read") }}</button>
+					</div>
+					<button type="button" class="sa-btn" id="sa-popups" hidden>{{ _("Turn on desktop pop-ups") }}</button>
+					<div id="sa-notes"></div>
+				</div>
+			</div>
+			<label class="sa-field sa-availability">
+				<span class="sa-visually-hidden">{{ _("My availability") }}</span>
+				<select id="sa-availability">
+					<option value="">{{ _("My availability…") }}</option>
+					<option>Available</option>
+					<option>Away</option>
+					<option>Offline</option>
+				</select>
+			</label>
+		</nav>
+	</header>
+
+	<main class="sa-main">
+		{% if not enable_support %}
+		<div class="sa-state" role="alert">
+			<p>{{ _("Customer requests are switched off. Turn on support in Settings.") }}</p>
+		</div>
+		{% endif %}
+		<div class="sa-alert" id="sa-alert" role="alert" hidden></div>
+		<div class="sa-notice" id="sa-notice" role="status" hidden></div>
+		<div id="sa-view" aria-live="polite"></div>
+	</main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.csrf_token = "{{ csrf_token|e }}";
+window.sa_config = { user: {{ user | tojson }}, manager: {{ 'true' if is_manager else 'false' }} };
+</script>
+<script src="/assets/support_hub/js/agent.js?v=82"></script>
+{% endblock %}

@@ -2,7 +2,7 @@
 (function () {
 	"use strict";
 
-	var CHECKBOXES = ["enable_support", "allow_customer_reopen"];
+	var CHECKBOXES = ["enable_support", "allow_customer_reopen", "notify_on_assignment", "notify_on_customer_reply", "notify_by_email", "track_customer_seen", "track_support_seen"];
 	var NUMBERS = ["reopen_window_days", "default_agent_capacity", "max_message_length"];
 
 	function byId(id) {
@@ -53,6 +53,10 @@
 			if (!el) return;
 			if (el.type === "checkbox") payload[key] = el.checked ? 1 : 0;
 			else payload[key] = el.value === "" ? 0 : Number(el.value);
+		});
+		["brand_name", "brand_color"].forEach(function (key) {
+			var el = byId(key);
+			if (el) payload[key] = el.value;
 		});
 		return payload;
 	}

@@ -1,0 +1,61 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/support_hub/css/guide.css?v=1">
+<link rel="stylesheet" href="/assets/support_hub/css/zero-guide.css?v=6">
+{% endblock %}
+
+{% block content %}
+<div class="gd" dir="{{ 'rtl' if is_rtl else 'ltr' }}" style="--brand: {{ brand_color }}">
+	<header class="gd-hero">
+		<a class="gd-back" href="{{ back_url }}">{{ _("Back") }}</a>
+		<h1>{{ title }}</h1>
+		<p>{{ subtitle }}</p>
+		<input type="search" id="gd-search" placeholder="{{ _('Search the guide') }}" aria-label="{{ _('Search the guide') }}">
+	</header>
+
+	<nav class="gd-nav" aria-label="{{ _('Topics') }}">
+		{% for topic in topics %}<a href="#t{{ loop.index }}" data-topic="t{{ loop.index }}">{{ topic.title }}</a>{% endfor %}
+	</nav>
+
+	<main class="gd-main">
+		{% for topic in topics %}
+		<section class="gd-card" id="t{{ loop.index }}">
+			<div class="gd-head">
+				<span class="gd-icon" aria-hidden="true">{{ topic.icon }}</span>
+				<div><h2>{{ topic.title }}</h2><p>{{ topic.intro }}</p></div>
+				{% if topic.who %}<span class="gd-who">{{ topic.who }}</span>{% endif %}
+			</div>
+			{% if topic.steps %}<ol class="gd-steps">{% for step in topic.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+			{% if topic.terms %}<dl class="gd-terms">{% for term, meaning in topic.terms %}<div><dt>{{ term }}</dt><dd>{{ meaning }}</dd></div>{% endfor %}</dl>{% endif %}
+			{% if topic.tip %}<p class="gd-tip">{{ topic.tip }}</p>{% endif %}
+		</section>
+		{% endfor %}
+		<p class="gd-none" id="gd-none" hidden>{{ _("Nothing matches your search.") }}</p>
+	</main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	// Show only the topics that contain what was typed.
+	var box = document.getElementById("gd-search");
+	box.addEventListener("input", function () {
+		var query = box.value.trim().toLowerCase();
+		var shown = 0;
+		document.querySelectorAll(".gd-card").forEach(function (card) {
+			var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+			card.hidden = !match;
+			document.querySelector('[data-topic="' + card.id + '"]').hidden = !match;
+			if (match) shown += 1;
+		});
+		document.getElementById("gd-none").hidden = shown > 0;
+	});
+})();
+</script>
+{% endblock %}

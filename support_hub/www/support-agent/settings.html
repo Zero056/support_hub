@@ -6,6 +6,7 @@
 
 {% block style %}
 <link rel="stylesheet" href="/assets/support_hub/css/agent.css">
+<link rel="stylesheet" href="/assets/support_hub/css/zero.css?v=6">
 {% endblock %}
 
 {% block content %}
@@ -54,6 +55,46 @@
 				</div>
 			</section>
 
+			<section class="sa-form-section">
+				<h2>{{ _("Notifications") }}</h2>
+				<label class="sa-switch">
+					<input type="checkbox" id="notify_on_assignment" name="notify_on_assignment">
+					<span>{{ _("Notify the agent when a ticket is assigned to them") }}</span>
+				</label>
+				<label class="sa-switch">
+					<input type="checkbox" id="notify_on_customer_reply" name="notify_on_customer_reply">
+					<span>{{ _("Notify the agent when the customer replies") }}</span>
+				</label>
+				<label class="sa-switch">
+					<input type="checkbox" id="notify_by_email" name="notify_by_email">
+					<span>{{ _("Also send these by email (needs an outgoing email account)") }}</span>
+				</label>
+			</section>
+
+			<section class="sa-form-section">
+				<h2>{{ _("Read receipts") }}</h2>
+				<label class="sa-switch">
+					<input type="checkbox" id="track_customer_seen" name="track_customer_seen">
+					<span>{{ _("Show support when the customer has seen a reply") }}</span>
+				</label>
+				<label class="sa-switch">
+					<input type="checkbox" id="track_support_seen" name="track_support_seen">
+					<span>{{ _("Show the customer when support has seen a message") }}</span>
+				</label>
+			</section>
+
+			<section class="sa-form-section">
+				<h2>{{ _("Brand") }}</h2>
+				<label class="sa-field">
+					<span>{{ _("Brand name shown on the support page") }}</span>
+					<input type="text" id="brand_name" name="brand_name" maxlength="60">
+				</label>
+				<label class="sa-field">
+					<span>{{ _("Brand colour") }}</span>
+					<input type="color" id="brand_color" name="brand_color">
+				</label>
+			</section>
+
 			<div class="sa-form-actions">
 				<button type="submit" class="sa-btn sa-btn--primary" id="sa-save">{{ _("Save settings") }}</button>
 				<span class="sa-hint" id="sa-save-state" aria-live="polite"></span>
@@ -64,5 +105,6 @@
 {% endblock %}
 
 {% block script %}
+<script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
 <script src="/assets/support_hub/js/agent-settings.js"></script>
 {% endblock %}
