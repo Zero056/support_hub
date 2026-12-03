@@ -1,0 +1,32 @@
+/* How-to-use page. --brand comes from the app's settings. */
+.gd { min-height: 100vh; padding-bottom: 48px; background: #f6f7fb; color: #14142b; }
+.gd [hidden] { display: none !important; }
+.gd-hero { padding: 32px 20px 56px; text-align: center; color: #fff; background: linear-gradient(120deg, color-mix(in srgb, var(--brand) 55%, #0b0b1f), var(--brand)); }
+.gd-hero h1 { margin: 8px 0 6px; color: #fff; }
+.gd-hero p { margin: 0 0 20px; opacity: .9; }
+.gd-hero input { width: min(520px, 100%); padding: 13px 18px; border: 0; border-radius: 14px; font: inherit; color: #14142b; box-shadow: 0 10px 30px rgba(11, 11, 31, .25); }
+.gd-back { display: inline-block; padding: 6px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; color: #fff; text-decoration: none; }
+.gd-back:hover { color: #fff; background: rgba(255,255,255,.14); text-decoration: none; }
+.gd-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 940px; margin: -26px auto 20px; padding: 0 16px; }
+.gd-nav a { padding: 10px 16px; border-radius: 12px; background: #fff; color: inherit; font-weight: 600; font-size: .88rem; text-decoration: none; box-shadow: 0 4px 14px rgba(20, 20, 43, .09); }
+.gd-nav a:hover { color: var(--brand); text-decoration: none; transform: translateY(-1px); }
+.gd-main { display: flex; flex-direction: column; gap: 16px; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.gd-card { padding: 22px 24px; background: #fff; border: 1px solid #e8e9f2; border-radius: 20px; scroll-margin-top: 16px; }
+.gd-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.gd-head h2 { margin: 0; font-size: 1.2rem; }
+.gd-head p { margin: 2px 0 0; color: #6b7280; }
+.gd-head > div { flex: 1; min-width: 200px; }
+.gd-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 1.4rem; background: color-mix(in srgb, var(--brand) 12%, #fff); }
+.gd-who { padding: 3px 12px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, #fff); }
+.gd-steps { counter-reset: step; list-style: none; margin: 18px 0 0; padding: 0; }
+.gd-steps li { counter-increment: step; position: relative; padding: 4px 0 14px; padding-inline-start: 46px; min-height: 36px; line-height: 1.6; }
+.gd-steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--brand); color: #fff; font-size: .85rem; font-weight: 800; }
+.gd-steps li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 14px; top: 36px; bottom: 2px; width: 2px; background: color-mix(in srgb, var(--brand) 22%, #fff); }
+.gd-terms { margin: 16px 0 0; display: grid; gap: 8px; }
+.gd-terms > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; padding: 10px 14px; border-radius: 12px; background: #f8f8fc; }
+.gd-terms dt { font-weight: 700; }
+.gd-terms dd { margin: 0; }
+.gd-tip { margin: 14px 0 0; padding: 11px 14px; border-radius: 12px; background: #fff7e6; }
+.gd-none { text-align: center; color: #6b7280; }
+@media (max-width: 600px) { .gd-terms > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .gd-card { padding: 18px 16px; } }
+@media print { .gd-nav, .gd-back, .gd-hero input { display: none; } .gd-card { break-inside: avoid; } }
