@@ -1,23 +1,38 @@
 @font-face { font-family: "Zero Cairo"; src: url("/assets/support_hub/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
-/* ZERO look: navy ink, gold, electric blue, solid depth. No gradients or soft glows. */
-.gd { --z-ink: #172033; --z-night: #10203a; --z-gold: #ffb81c; --z-amber: #e8890c; --z-volt: #12aee0; --z-link: #0b6f99; --z-paper: #f4f6fa; --z-card: #ffffff; --z-line: #172033; --z-soft: #d9dee8; --z-muted: #566078; font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
-.gd :is(h1, h2, h3, h4, h5, button, input, select, textarea, summary) { font-family: inherit; letter-spacing: 0; text-transform: none; }
-.gd { --brand: #172033 !important; background: var(--z-paper); color: #172033; }
-.gd-hero { background: var(--z-night); border-bottom: 6px solid var(--z-gold); }
-.gd-hero h1 { font-weight: 800; }
-.gd-hero h1::after { content: ""; display: block; width: 64px; height: 9px; margin: 6px auto 0; background: var(--z-volt); clip-path: polygon(0 55%, 34% 0, 40% 45%, 70% 5%, 74% 50%, 100% 30%, 72% 100%, 66% 55%, 38% 100%, 33% 50%); }
-.gd-hero input { border: 2px solid var(--z-gold); border-radius: 8px; box-shadow: none; }
-.gd-back { border: 2px solid #fff; border-radius: 8px; }
-.gd-nav a { border: 2px solid #172033; border-radius: 8px; box-shadow: 0 3px 0 #172033; color: #172033; }
-.gd-nav a:hover { background: var(--z-gold); color: #172033; transform: none; }
-.gd-card { background: var(--z-card); border: 2px solid var(--z-line); border-radius: 10px; box-shadow: none; }
+.gd, .gd :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; letter-spacing: 0; }
+.gd { --z-card: #ffffff; --z-line: #dde2eb; --z-ink: #172033; --z-muted: #5a647a; --z-soft: #f4f6fa; --z-link: #0b6f99; --z-page: #f4f6fa; --z-note: #fff6df; --z-note-line: #f2dfae; }
+.gd { --brand: #172033 !important; background: var(--z-page); color: #172033; }
+.gd-hero { background: #172033; border: 0; }
+.gd-hero input { border: 1px solid var(--z-line); border-radius: 8px; box-shadow: none; }
+.gd-back { border: 1px solid rgba(255,255,255,.35); border-radius: 8px; }
+.gd-nav a { background: var(--z-card); border: 1px solid var(--z-line); border-radius: 8px; box-shadow: none; color: var(--z-ink); }
+.gd-nav a:hover { border-color: #ffb81c; color: var(--z-ink); transform: none; }
+.gd-card { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); border-radius: 10px; box-shadow: none; }
 .gd-icon { display: none; }
-.gd-who { background: #ffedbd; color: #172033; border: 2px solid #172033; border-radius: 6px; }
-.gd-steps li::before { background: var(--z-gold); color: #172033; border: 2px solid #172033; border-radius: 6px; }
-.gd-steps li:not(:last-child)::after { background: var(--z-soft); }
-.gd-terms > div { background: var(--z-paper); border-radius: 8px; }
-.gd-tip { background: #ffedbd; border: 2px solid #172033; border-radius: 8px; }
-.gd :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
+.gd-who { background: var(--z-note); color: var(--z-ink); border-radius: 6px; }
+.gd-steps li::before { background: #172033; color: #fff; border-radius: 6px; }
+.gd-steps li:not(:last-child)::after { background: var(--z-line); }
+.gd-terms > div { background: var(--z-page); border-radius: 8px; }
+.gd-tip { background: var(--z-note); border-radius: 8px; }
+.gd-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 282px; max-width: 100%; height: 40px; background: url("/assets/support_hub/images/brand-light.png?v=3") left center / contain no-repeat; margin: 0 auto 16px; background-position: center; }
 
-/* Brand signature: ZeroZoom by HazemSharaf. */
-.gd-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 317px; max-width: 100%; height: 45px; background: url("/assets/support_hub/images/brand-light.png?v=3") left center / contain no-repeat; margin: 0 auto 14px; background-position: center; }
+@media (prefers-color-scheme: dark) {
+	html .gd { --z-page: #0e1116; --z-card: #171b23; --z-soft: #1f2530; --z-line: #2c3442; --z-ink: #eef1f6; --z-muted: #a3adbf; --z-link: #6fd0ef; --z-note: #2b2412; --z-note-line: #4a3d17; color-scheme: dark;  }
+	html .gd { background-color: var(--z-soft); color: var(--z-ink); }
+	html .gd-hero input { color: var(--z-ink); }
+	html .gd-nav a { background-color: var(--z-card); }
+	html .gd-card { background-color: var(--z-card); border-color: var(--z-line); }
+	html .gd-head p { color: var(--z-muted); }
+	html .gd-icon { background-color: var(--z-soft); }
+	html .gd-who { background-color: var(--z-soft); }
+	html .gd-steps li:not(:last-child)::after { background-color: var(--z-soft); }
+	html .gd-terms > div { background-color: var(--z-soft); }
+	html .gd-tip { background-color: rgba(216,159,38,.2); }
+	html .gd-none { color: var(--z-muted); }
+	html .gd { background: #0e1116; color: #eef1f6; }
+	html .gd .gd-hero { background: #171b23; }
+	html .gd :is(h2, dt, dd, li) { color: var(--z-ink); }
+	html .gd :is(input:not([type=checkbox]):not([type=radio]):not([type=color]), select, textarea) { background-color: var(--z-card); color: var(--z-ink); border-color: var(--z-line); }
+	html .gd :is(h1, h2, h3, h4, h5, th, td, dt, dd, summary, label) { color: var(--z-ink); }
+	html .gd :is(table, th, td) { border-color: var(--z-line); }
+}
