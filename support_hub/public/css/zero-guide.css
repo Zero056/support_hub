@@ -14,7 +14,7 @@
 .gd-steps li:not(:last-child)::after { background: var(--z-line); }
 .gd-terms > div { background: var(--z-page); border-radius: 8px; }
 .gd-tip { background: var(--z-note); border-radius: 8px; }
-.gd-hero::before { content: ""; content: "" / "ZeroZoom"; display: block; width: 182px; max-width: 100%; height: 40px; background: url("/assets/support_hub/images/brand-light.png?v=4") left center / contain no-repeat; margin: 0 auto 16px; background-position: center; }
+.gd-hero::before { content: ""; content: "" / "ZeroZoom"; display: block; width: 182px; max-width: 100%; height: 40px; background: var(--sh-logo-dark-bg, url("/assets/support_hub/images/brand-light.png?v=4")) left center / contain no-repeat; margin: 0 auto 16px; background-position: center; }
 
 @media (prefers-color-scheme: dark) {
 	html .gd { --z-page: #0e1116; --z-card: #171b23; --z-soft: #1f2530; --z-line: #2c3442; --z-ink: #eef1f6; --z-muted: #a3adbf; --z-link: #6fd0ef; --z-note: #2b2412; --z-note-line: #4a3d17; color-scheme: dark;  }

@@ -35,5 +35,6 @@ has_permission = {
 }
 
 doc_events = {
+    "Support Hub Settings": {"validate": "support_hub.brand.check_logo_files"},
     "User": {"on_update": "support_hub.support_hub.doctype.support_team.support_team.on_user_update"},
 }

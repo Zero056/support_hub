@@ -1,11 +1,13 @@
 import frappe
+
+from support_hub.brand import tab_icon
 from frappe import _
 
 MANAGER_ROLES = {"Support Manager", "System Manager"}
 
 
 def get_context(context):
-	context.favicon = "/assets/support_hub/images/favicon.png?v=3"
+	context.favicon = tab_icon()
 	if frappe.session.user == "Guest":
 		frappe.local.flags.redirect_location = "/login?redirect-to=/support-agent/settings"
 		raise frappe.Redirect
